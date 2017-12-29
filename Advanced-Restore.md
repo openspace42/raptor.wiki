@@ -1,3 +1,5 @@
+## Valid Arguments
+
 If you'd like to automate the restore process, you can use the following arguments:
 
 **--skip-ee-install** will skip the EasyEngine [re-]install and take you straight to restoring your sites.
@@ -19,3 +21,17 @@ If you'd like to automate the restore process, you can use the following argumen
 - silently fail and skip activating LE on failure
 
 &nbsp;&nbsp;&nbsp;2] **n** will automatically skip enabling LE
+
+## Example
+
+A perfectly non-interactive valid restore command could be:
+
+**bash openspace42/ee-br/ee-br-restore --skip-ee-install --skip-backup --delete-existing --enable-php=y --activate_le=o**
+
+This will:
+
+- **Skip the EasyEngine installation**
+- **Skip backing up current local sites**
+- **Delete any existing site** if that same site has to be recreated from backup
+- **Enable PHP** on NON wordpress sites
+- **Opportunistically enable LetsEncrypt** on sites when the DNS records for example.org and www.example.org ALREADY point to that machine, and skip activation in case the DNS checks fail.

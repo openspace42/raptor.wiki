@@ -10,7 +10,7 @@ If you'd like to automate the restore process, you can use the following argumen
 
 **--enable-php=y/n** will automatically enable PHP [or NOT enable it] on newly restored NON wordpress sites without asking
 
-**--activate_le=y/o/n** will automatically try to enable [or skip enabling] LetsEncrypt on newly restored sites.
+**--activate-le=y/o/n** will automatically try to enable [or skip enabling] LetsEncrypt on newly restored sites.
 
 &nbsp;&nbsp;&nbsp;1] **y** will automatically try to enable it, run the DNS checks, and:
 - silently activate LE and proceed on success
@@ -26,7 +26,7 @@ If you'd like to automate the restore process, you can use the following argumen
 
 A perfectly non-interactive valid restore command could be:
 
-**bash openspace42/ee-br/ee-br-restore --skip-ee-install --skip-backup --delete-existing --enable-php=y --activate_le=o**
+**bash openspace42/ee-br/ee-br-restore --skip-ee-install --skip-backup --delete-existing --enable-php=y --activate-le=o**
 
 This will:
 

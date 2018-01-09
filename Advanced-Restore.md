@@ -2,15 +2,17 @@
 
 If you'd like to automate the restore process, you can use the following arguments:
 
-**--skip-ee-install** will skip the EasyEngine [re-]install and take you straight to restoring your sites.
+**-i** will skip the EasyEngine [re-]install and take you straight to restoring your sites.
 
-**--skip-backup** will skip backing up your current sites locally [so make sure you have nothing to lose].
+**-b** will skip backing up your current sites locally [so make sure you have nothing to lose].
 
-**--delete-existing** will delete any current website if the same site is to be restored from backup, [so make sure you have nothing to lose, especially when using this option together with --skip-backup].
+**-d** will delete any current website if the same site is to be restored from backup, [so make sure you have nothing to lose, especially when using this option together with --skip-backup].
 
-**--enable-php=y/n** will automatically enable PHP [or NOT enable it] on newly restored NON wordpress sites without asking
+**-p y/n** will automatically enable PHP [or NOT enable it] on newly restored NON wordpress sites without asking
 
-**--activate-le=y/o/n** will automatically try to enable [or skip enabling] LetsEncrypt on newly restored sites.
+**-l y/o/n** will automatically try to enable [or skip enabling] LetsEncrypt on newly restored sites.
+
+**-e "example.org, hello.world"** will exclude these two sites from the restore.
 
 &nbsp;&nbsp;&nbsp;1] **y** will automatically try to enable it, run the DNS checks, and:
 - silently activate LE and proceed on success
@@ -26,7 +28,8 @@ If you'd like to automate the restore process, you can use the following argumen
 
 A perfectly non-interactive valid restore command could be:
 
-**bash openspace42/ee-br/ee-br-restore --skip-ee-install --skip-backup --delete-existing --enable-php=y --activate-le=o**
+
+**bash openspace42/ee-br/ee-br-restore -i -b -d -p y -l o -e "example.org, hello.world"**
 
 This will:
 
@@ -35,3 +38,4 @@ This will:
 - **Delete any existing site** if that same site has to be recreated from backup
 - **Enable PHP** on NON wordpress sites
 - **Opportunistically enable LetsEncrypt** on sites when the DNS records for example.org and www.example.org ALREADY point to that machine, and skip activation in case the DNS checks fail.
+- **Skip websites** example.org and hello.world.

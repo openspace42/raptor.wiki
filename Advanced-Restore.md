@@ -29,7 +29,7 @@ If you'd like to automate the restore process, you can use the following argumen
 A perfectly non-interactive valid restore command could be:
 
 
-**bash openspace42/raptor/raptor-restore -i -b -d -p y -l o -e "example.org, hello.world"**
+**bash openspace42/raptor/tools/raptor-restore -i -b -d -p y -l o -e "example.org, hello.world"**
 
 This will:
 
